@@ -1,0 +1,241 @@
+.bgr {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px; /* Thêm padding cho mobile */
+}
+
+.login_container {
+    background-color: white;
+    width: 100%;
+    max-width: 800px; /* Responsive hơn */
+    height: auto; /* Tự động điều chỉnh chiều cao */
+    min-height: 540px;
+    border-radius: 15px; /* Bo tròn mượt hơn */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); /* Thêm shadow đẹp */
+    overflow: hidden; /* Đảm bảo border-radius hoạt động */
+}
+
+.input {
+    margin: 20px 0; /* Tăng khoảng cách giữa các input */
+    padding: 0 30px; /* Thêm padding 2 bên */
+}
+
+.input label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.theinput {
+    width: 100%; /* Responsive 100% */
+    max-width: 650px;
+    height: 45px; /* Tăng chiều cao cho dễ click */
+    padding: 0 15px; /* Thêm padding bên trong */
+    border-radius: 8px; /* Bo tròn mượt hơn */
+    border: 2px solid #e0e0e0; /* Màu xám nhạt hơn */
+    font-size: 15px;
+    transition: all 0.3s ease; /* Hiệu ứng mượt */
+    outline: none;
+}
+
+.theinput:focus {
+    border-color: #667eea; /* Đổi màu khi focus */
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); /* Thêm glow effect */
+}
+
+.theinput::placeholder {
+    color: #999; /* Màu placeholder đẹp hơn */
+}
+
+.taomau {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    border-radius: 15px 15px 0px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    color: white; /* Thêm màu text */
+}
+
+.taomau h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.taomau p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px; /* Giảm bo tròn để đồng bộ */
+    border: none; /* Loại bỏ border mặc định */
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: white;
+    font-size: 18px;
+    font-weight: 600; /* Chữ đậm hơn */
+    padding: 14px 40px; /* Padding cân đối hơn */
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto; /* Căn giữa */
+    display: block;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.button:active {
+    transform: translateY(0); /* Hiệu ứng khi click */
+}
+
+.b {
+    display: flex;
+    justify-content: space-between; /* Căn 2 đầu thay vì space-around */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    margin-top: 15px;
+    margin-bottom: 25px;
+    padding: 0 30px;
+    color: #666; /* Màu xám đậm hơn một chút */
+    font-size: 14px;
+}
+
+.b a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.b a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+.b label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.b input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.social-login {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 0 30px;
+}
+
+.social-button {
+    flex: 1;
+    padding: 12px 10px; /* Tăng padding dọc */
+    border: 2px solid #e0e0e0;
+    border-radius: 10px; /* Đồng bộ với button */
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.social-button:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+    transform: translateY(-2px); /* Thêm hiệu ứng nâng */
+}
+
+.divider {
+    text-align: center;
+    margin: 25px 30px; /* Thêm margin 2 bên */
+    position: relative;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.divider span {
+    background: white;
+    padding: 0 15px;
+    position: relative;
+    color: #999;
+    font-size: 14px;
+}
+
+/* Thêm animation khi load trang */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login_container {
+    animation: slideIn 0.5s ease-out;
+}
+
+.welcome-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    width: 100%;
+}
+
+.welcome-text-inner {
+    display: inline-block;
+    animation: marquee-continuous 10s linear infinite;
+}
+
+.welcome-text-inner span {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding-right: 100px; /* Khoảng cách giữa các lần lặp */
+}
+
+@keyframes marquee-continuous {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
