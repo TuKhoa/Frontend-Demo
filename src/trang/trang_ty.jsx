@@ -1,4 +1,4 @@
-function Anh_thin() {
+function Anh_ty() {
   return (
     <div
       style={{
@@ -17,4 +17,4 @@ function Anh_thin() {
   );
 }
 
-export default Anh_thin;
+export default Anh_ty;

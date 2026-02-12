@@ -4,48 +4,6 @@ import { UserContext } from "./UserContext.jsx";
 import { useContext } from "react";
 
 const pageConfigs = {
-  1: {
-    name: "Tý (Chuột)",
-    emoji: "🐭",
-    color: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    path: "/1",
-    url: "https://ty.example.com",
-  },
-  2: {
-    name: "Sửu (Trâu)",
-    emoji: "🐮",
-    color: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-    path: "/2",
-    url: "https://suu.example.com",
-  },
-  3: {
-    name: "Dần (Hổ)",
-    emoji: "🐯",
-    color: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-    path: "/3",
-    url: "https://dan.example.com",
-  },
-  4: {
-    name: "Mão (Mèo)",
-    emoji: "🐱",
-    color: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
-    path: "/4",
-    url: "https://mao.example.com",
-  },
-  5: {
-    name: "Thìn (Rồng)",
-    emoji: "🐲",
-    color: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
-    path: "/5",
-    url: "https://thin.example.com",
-  },
-  6: {
-    name: "Tỵ (Rắn)",
-    emoji: "🐍",
-    color: "linear-gradient(135deg, #30cfd0 0%, #330867 100%)",
-    path: "/6",
-    url: "https://ty-ran.example.com",
-  },
   7: {
     name: "Ngọ (Ngựa)",
     emoji: "🐴",
@@ -95,6 +53,10 @@ export default function UserDashboard() {
   const {user} = useContext(UserContext)
   const allowedPages = user?.allowed || [];
   
+  const handleLogout = () => {
+    navigate('/');
+  };
+  
   return (
     <div
       style={{
@@ -104,77 +66,108 @@ export default function UserDashboard() {
         fontFamily: "Arial",
       }}
     >
-      {/* Profile Card giống user.jsx */}
+      {/* Profile Card */}
       <div
         style={{
           backgroundColor: "white",
           padding: "40px",
           borderRadius: "24px",
-          display: "flex",
-          alignItems: "center",
           boxShadow: "0 10px 25px rgba(0,0,0,0.05)",
           marginBottom: "40px",
+          position: "relative",
         }}
       >
-        <div
+        {/* Nút đăng xuất */}
+        <button
+          onClick={handleLogout}
           style={{
-            width: "120px",
-            height: "120px",
-            borderRadius: "50%",
-            background: "linear-gradient(45deg, #6a11cb, #2575fc)",
-            color: "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "50px",
+            position: "absolute",
+            top: "30px",
+            right: "30px",
+            padding: "12px 24px",
+            borderRadius: "12px",
+            border: "2px solid #6a11cb",
+            backgroundColor: "white",
+            color: "#6a11cb",
+            cursor: "pointer",
             fontWeight: "bold",
-            marginRight: "30px",
-            boxShadow: "0 8px 16px rgba(106, 17, 203, 0.3)",
+            fontSize: "14px",
+            transition: "all 0.3s",
+            boxShadow: "0 2px 8px rgba(106, 17, 203, 0.2)",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#6a11cb";
+            e.currentTarget.style.color = "white";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "white";
+            e.currentTarget.style.color = "#6a11cb";
           }}
         >
-          {user.name.charAt(0)}
-        </div>
+          🚪 Đăng xuất
+        </button>
 
-        <div style={{ flexGrow: 1 }}>
-          <h1 style={{ margin: 0, fontSize: "32px", color: "#1a1a1a" }}>
-            {user.name || "Người dùng"}
-          </h1>
-          <p style={{ color: "#666", margin: "8px 0", fontSize: "18px" }}>
-            {user.email || "email@example.com"}
-          </p>
-          <span
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <div
             style={{
-              backgroundColor: "#6a11cb",
+              width: "120px",
+              height: "120px",
+              borderRadius: "50%",
+              background: "linear-gradient(45deg, #6a11cb, #2575fc)",
               color: "white",
-              padding: "6px 18px",
-              borderRadius: "20px",
-              fontSize: "14px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "50px",
               fontWeight: "bold",
+              marginRight: "30px",
+              boxShadow: "0 8px 16px rgba(106, 17, 203, 0.3)",
             }}
           >
-            {user.role || "Người dùng"}
-          </span>
-        </div>
-
-        <div style={{ display: "flex", gap: "50px", textAlign: "center" }}>
-          <div>
-            <div
-              style={{ fontSize: "36px", fontWeight: "bold", color: "#2575fc" }}
-            >
-              {allowedPages.length}
-            </div>
-            <div style={{ fontSize: "14px", color: "#888", marginTop: "4px" }}>
-              Trang web được phép
-            </div>
+            {user.name.charAt(0)}
           </div>
-          <div>
-            <div
-              style={{ fontSize: "36px", fontWeight: "bold", color: "#1a1a1a" }}
+
+          <div style={{ flexGrow: 1 }}>
+            <h1 style={{ margin: 0, fontSize: "32px", color: "#1a1a1a" }}>
+              {user.name || "Người dùng"}
+            </h1>
+            <p style={{ color: "#666", margin: "8px 0", fontSize: "18px" }}>
+              {user.email || "email@example.com"}
+            </p>
+            <span
+              style={{
+                backgroundColor: "#6a11cb",
+                color: "white",
+                padding: "6px 18px",
+                borderRadius: "20px",
+                fontSize: "14px",
+                fontWeight: "bold",
+              }}
             >
-              {user.joinDate || "Chưa có"}
+              {user.role || "Người dùng"}
+            </span>
+          </div>
+
+          <div style={{ display: "flex", gap: "50px", textAlign: "center", marginRight: "160px" }}>
+            <div>
+              <div
+                style={{ fontSize: "36px", fontWeight: "bold", color: "#2575fc" }}
+              >
+                {allowedPages.length}
+              </div>
+              <div style={{ fontSize: "14px", color: "#888", marginTop: "4px" }}>
+                Trang web được phép
+              </div>
             </div>
-            <div style={{ fontSize: "14px", color: "#888", marginTop: "4px" }}>
-              Ngày tham gia
+            <div>
+              <div
+                style={{ fontSize: "36px", fontWeight: "bold", color: "#1a1a1a" }}
+              >
+                {user.joinDate || "Chưa có"}
+              </div>
+              <div style={{ fontSize: "14px", color: "#888", marginTop: "4px" }}>
+                Ngày tham gia
+              </div>
             </div>
           </div>
         </div>

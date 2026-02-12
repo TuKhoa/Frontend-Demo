@@ -1,57 +1,84 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+import { UserContext } from "./UserContext.jsx"; // ← Import context
+import { useNavigate } from "react-router-dom"; // ← Import useNavigate
 
-const allPages = [
-  { id: "ti", name: "Tý (Chuột)", emoji: "🐭", group: "group1" },
-  { id: "suu", name: "Sửu (Trâu)", emoji: "🐮", group: "group1" },
-  { id: "dan", name: "Dần (Hổ)", emoji: "🐯", group: "group1" },
-  { id: "mao", name: "Mão (Mèo)", emoji: "🐱", group: "group1" },
-  { id: "thin", name: "Thìn (Rồng)", emoji: "🐲", group: "group2" },
-  { id: "ty_ran", name: "Tỵ (Rắn)", emoji: "🐍", group: "group2" },
-  { id: "ngo", name: "Ngọ (Ngựa)", emoji: "🐴", group: "group2" },
-  { id: "mui", name: "Mùi (Dê)", emoji: "🐐", group: "group2" },
-  { id: "than", name: "Thân (Khỉ)", emoji: "🐵", group: "group2" },
-  { id: "dau", name: "Dậu (Gà)", emoji: "🐔", group: "group2" },
-  { id: "tuat", name: "Tuất (Chó)", emoji: "🐶", group: "group2" },
-  { id: "hoi", name: "Hợi (Lợn)", emoji: "🐷", group: "group2" },
-];
-
-export default function QuanLy({ users, setUsers, group }) {
+export default function QuanLy({ group }) {
+  const { users, setUsers, user, setCurrentUser } = useContext(UserContext); // ← Lấy từ context
+  const navigate = useNavigate(); // ← Khởi tạo navigate
   const [selectedUser, setSelectedUser] = useState(null);
   const [tempAllowed, setTempAllowed] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
+  // ✅ CHỈ GIỮ LẠI 6 CON GIÁP ĐẦU
+  const allPages = [
+    { id: "ti", name: "Tý (Chuột)", emoji: "🐭", group: "group1" },
+    { id: "suu", name: "Sửu (Trâu)", emoji: "🐮", group: "group1" },
+    { id: "dan", name: "Dần (Hổ)", emoji: "🐯", group: "group1" },
+    { id: "mao", name: "Mão (Mèo)", emoji: "🐱", group: "group1" },
+    { id: "thin", name: "Thìn (Rồng)", emoji: "🐲", group: "group2" },
+    { id: "ty_ran", name: "Tỵ (Rắn)", emoji: "🐍", group: "group2" },
+  ];
+
   const displayPages = allPages;
-
   const filteredUsersByRole = users.filter(
-    (user) => user.role === "user2" || user.role === "user3"
+    (u) => u.role === "user2" || u.role === "user1"
+  );
+  const filteredUsers = filteredUsersByRole.filter((u) =>
+    u.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const filteredUsers = filteredUsersByRole.filter((user) =>
-    user.name.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
-
-  const openModal = (user) => {
-    setSelectedUser(user);
-    setTempAllowed(user.allowed || []);
-  };
-
-  const closeModal = () => {
-    setSelectedUser(null);
-    setTempAllowed([]);
+  const openModal = (u) => {
+    setSelectedUser(u);
+    // ✅ QUAN TRỌNG: Tạo bản sao độc lập của mảng allowed
+    setTempAllowed([...(u.allowed || [])]);
   };
 
   const handleSave = () => {
+    console.log("=== BẮT ĐẦU LƯU PHÂN QUYỀN ===");
+    console.log("Selected User:", selectedUser.name);
+    console.log("Temp Allowed:", tempAllowed);
+    console.log("Users TRƯỚC khi update:", JSON.parse(JSON.stringify(users)));
+    
+    // ✅ SỬA LỖI: Tạo bản sao hoàn toàn mới của users array
     const updatedUsers = users.map((u) => {
-      if (u.id === selectedUser.id) {
+      // So sánh cả id và email để đảm bảo đúng user
+      if (u.id === selectedUser.id || u.email === selectedUser.email) {
+        console.log(`✅ Đang cập nhật user: ${u.name}`);
+        console.log(`   Allowed CŨ:`, u.allowed);
+        console.log(`   Allowed MỚI:`, tempAllowed);
         return {
           ...u,
-          allowed: [...new Set(tempAllowed)],
+          // ✅ Tạo mảng MỚI hoàn toàn, không dùng reference cũ
+          allowed: [...tempAllowed],
         };
       }
+      // ✅ Trả về user không thay đổi (GIỮ NGUYÊN allowed của họ)
+      console.log(`⏭️  Bỏ qua user: ${u.name}, allowed giữ nguyên:`, u.allowed);
       return u;
     });
+    
+    console.log("Users SAU khi update:", JSON.parse(JSON.stringify(updatedUsers)));
     setUsers(updatedUsers);
-    closeModal();
+
+    // Cập nhật currentUser nếu đang phân quyền cho chính mình
+    if (user && user.email === selectedUser.email) {
+      setCurrentUser({
+        ...user,
+        allowed: [...tempAllowed] // Tạo mảng mới
+      });
+    }
+
+    // Reset modal
+    setSelectedUser(null);
+    setTempAllowed([]);
+    console.log("=== KẾT THÚC LƯU PHÂN QUYỀN ===\n");
+    alert("Đã lưu phân quyền");
+  };
+
+  // ✅ Hàm đăng xuất
+  const handleLogout = () => {
+    setCurrentUser(null); 
+    navigate("/"); // Chuyển về trang chủ
   };
 
   return (
@@ -63,6 +90,7 @@ export default function QuanLy({ users, setUsers, group }) {
         fontFamily: "sans-serif",
       }}
     >
+      {/* Header tím gradient chuẩn ảnh */}
       <div
         style={{
           background: "linear-gradient(to right, #6a11cb, #2575fc)",
@@ -71,8 +99,41 @@ export default function QuanLy({ users, setUsers, group }) {
           color: "white",
           textAlign: "center",
           marginBottom: "30px",
+          position: "relative",
         }}
       >
+        {/* Nút đăng xuất ở góc phải */}
+        <button
+          onClick={handleLogout}
+          style={{
+            position: "absolute",
+            top: "20px",
+            right: "20px",
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            border: "2px solid white",
+            color: "white",
+            padding: "10px 20px",
+            borderRadius: "8px",
+            cursor: "pointer",
+            fontWeight: "600",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            transition: "all 0.3s ease",
+          }}
+          onMouseOver={(e) => {
+            e.target.style.backgroundColor = "white";
+            e.target.style.color = "#6a11cb";
+          }}
+          onMouseOut={(e) => {
+            e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+            e.target.style.color = "white";
+          }}
+        >
+          <span>🚪</span>
+          Đăng xuất
+        </button>
+
         <h2 style={{ margin: 0 }}>🎯 Hệ Thống Quản Lý User</h2>
         <p style={{ opacity: 0.9 }}>
           Quản lý và phân quyền truy cập cho người dùng
@@ -142,12 +203,12 @@ export default function QuanLy({ users, setUsers, group }) {
             </tr>
           </thead>
           <tbody>
-            {filteredUsers.map((user) => (
-              <tr key={user.id} style={{ borderBottom: "1px solid #f9f9f9" }}>
+            {filteredUsers.map((u) => (
+              <tr key={u.email} style={{ borderBottom: "1px solid #f9f9f9" }}>
                 <td style={{ padding: "15px", fontWeight: "600" }}>
-                  {user.name}
+                  {u.name}
                 </td>
-                <td style={{ color: "#666" }}>{user.email}</td>
+                <td style={{ color: "#666" }}>{u.email}</td>
                 <td>
                   <span
                     style={{
@@ -157,13 +218,13 @@ export default function QuanLy({ users, setUsers, group }) {
                       fontSize: "12px",
                     }}
                   >
-                    {user.role}
+                    {u.role}
                   </span>
                 </td>
-                <td style={{ color: "#666" }}>{user.joinDate}</td>
+                <td style={{ color: "#666" }}>{u.joinDate}</td>
                 <td>
                   <button
-                    onClick={() => openModal(user)}
+                    onClick={() => openModal(u)}
                     style={{
                       border: "1px solid #6a11cb",
                       color: "#6a11cb",
@@ -183,6 +244,7 @@ export default function QuanLy({ users, setUsers, group }) {
         </table>
       </div>
 
+      {/* Modal Phân quyền */}
       {selectedUser && (
         <div
           style={{
@@ -220,7 +282,10 @@ export default function QuanLy({ users, setUsers, group }) {
                 Phân Quyền Truy Cập Trang Web
               </span>
               <button
-                onClick={closeModal}
+                onClick={() => {
+                  setSelectedUser(null);
+                  setTempAllowed([]);
+                }}
                 style={{
                   background: "none",
                   border: "none",
@@ -240,7 +305,7 @@ export default function QuanLy({ users, setUsers, group }) {
                   color: "#666",
                 }}
               >
-                Phân quyền cho: {selectedUser.name}
+                Phân quyền cho: <strong>{selectedUser.name}</strong>
               </p>
               <div style={{ maxHeight: "300px", overflowY: "auto" }}>
                 {displayPages.map((page) => (
@@ -263,7 +328,7 @@ export default function QuanLy({ users, setUsers, group }) {
                         setTempAllowed((prev) =>
                           prev.includes(page.id)
                             ? prev.filter((i) => i !== page.id)
-                            : [...prev, page.id],
+                            : [...prev, page.id]
                         )
                       }
                       style={{
@@ -290,7 +355,10 @@ export default function QuanLy({ users, setUsers, group }) {
               }}
             >
               <button
-                onClick={closeModal}
+                onClick={() => {
+                  setSelectedUser(null);
+                  setTempAllowed([]);
+                }}
                 style={{
                   padding: "8px 20px",
                   borderRadius: "8px",

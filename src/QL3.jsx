@@ -1,13 +1,8 @@
 import React, { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { UserContext } from "./UserContext.jsx";
 
 const allPages = [
-  { id: 1,  name: "Tý (Chuột)", emoji: "🐭" },
-  { id: 2,  name: "Sửu (Trâu)", emoji: "🐮" },
-  { id: 3,  name: "Dần (Hổ)", emoji: "🐯" },
-  { id: 4,  name: "Mão (Mèo)", emoji: "🐱" },
-  { id: 5,  name: "Thìn (Rồng)", emoji: "🐲" },
-  { id: 6,  name: "Tỵ (Rắn)", emoji: "🐍" },
   { id: 7,  name: "Ngọ (Ngựa)", emoji: "🐴" },
   { id: 8,  name: "Mùi (Dê)", emoji: "🐐" },
   { id: 9,  name: "Thân (Khỉ)", emoji: "🐵" },
@@ -17,6 +12,7 @@ const allPages = [
 ];
 
 export default function QL3() {
+  const navigate = useNavigate();
   const { users, setUsers } = useContext(UserContext);
   
   // Lọc những user thuộc nhóm của QL3
@@ -58,6 +54,10 @@ export default function QL3() {
     setTempAllowed([]);
   };
 
+  const handleLogout = () => {
+    navigate('/');
+  };
+
   return (
     <div
       style={{
@@ -76,12 +76,42 @@ export default function QL3() {
           color: "white",
           textAlign: "center",
           marginBottom: "30px",
+          position: "relative",
         }}
       >
-        <h2 style={{ margin: 0 }}>Quản lý 3 - Nhóm trang 9-12</h2>
+        <h2 style={{ margin: 0 }}>Quản lý 3 - Nhóm trang 7-12</h2>
         <p style={{ opacity: 0.9, margin: "8px 0 0" }}>
           Quản lý và phân quyền truy cập cho người dùng
         </p>
+        
+        {/* Nút đăng xuất */}
+        <button
+          onClick={handleLogout}
+          style={{
+            position: "absolute",
+            top: "30px",
+            right: "30px",
+            padding: "10px 20px",
+            borderRadius: "8px",
+            border: "2px solid white",
+            backgroundColor: "transparent",
+            color: "white",
+            cursor: "pointer",
+            fontWeight: "bold",
+            fontSize: "14px",
+            transition: "all 0.3s",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "white";
+            e.currentTarget.style.color = "#6a11cb";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "transparent";
+            e.currentTarget.style.color = "white";
+          }}
+        >
+          🚪 Đăng xuất
+        </button>
       </div>
 
       <div
